@@ -6,10 +6,11 @@ WinGet is the defacto CLI tool to install Microsoft Windows apps
 ```ps
 winget install -e --id JRSoftware.InnoSetup
 ```
+WinGet comes with latest versions of Windows 10 and 11, If you do not have it, consider [installing it](https://learn.microsoft.com/en-us/windows/package-manager/winget/#install-winget) or checkout other options below.
 
 ## Option 2: From official website
 
-Download Inno Setup from <a href="https://jrsoftware.org/isdl.php" target="_blank">official website</a>. Then install it in your machine.
+Download Inno Setup from [official website](https://jrsoftware.org/isdl.php). Then install it in your machine.
 
 ## Option 3: Using Chocolatey
 
