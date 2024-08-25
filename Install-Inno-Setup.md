@@ -2,7 +2,7 @@ Inno Setup does not come with the operating system, you have to download and ins
 
 ## Option 1: Using winget (Recommended)
 
-Winget is the defacto CLI tool to install Microsoft Windows apps.
+WinGet is the defacto CLI tool to install Microsoft Windows apps
 ```ps
 winget install -e --id JRSoftware.InnoSetup
 ```
@@ -11,8 +11,9 @@ winget install -e --id JRSoftware.InnoSetup
 
 Download Inno Setup from <a href="https://jrsoftware.org/isdl.php" target="_blank">official website</a>. Then install it in your machine.
 
-## Option 3: Using chocolatey
+## Option 3: Using Chocolatey
 
+Another well maintained alternative to WinGet is to use `choco`
 ```ps
 choco install innosetup
 ```
