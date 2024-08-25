@@ -8,6 +8,8 @@ inno_bundle:
   # ... more fields
 ```
 
+## All Configuration Options
+
 By default, it requires only a valid `id`, all other fields are optional, keeping the configuration minimal.
 
 ### `id: String` `(Required)`
@@ -82,3 +84,29 @@ ___
 ### `sign_tool: String`
 
 Specifies the name and parameters of the Sign Tool to be used to digitally sign the installer. The name of the sign tool can be added in Inno Setup's `Tools > Configure Sign Tools...`.
+
+## Examples
+
+```yaml
+inno_bundle:
+  id: f887d5f0-4690-1e07-8efc-d16ea7711bfb
+  publisher: Jane Doe
+  installer_icon: assets/images/installer.ico
+  languages:
+    - english
+    - french
+    - german
+  admin: false
+```
+
+```yaml
+inno_bundle:
+  id: f887d5f0-4690-1e07-8efc-d16ea7711bfb
+  name: Google Flutter Framework
+  description: Flutter makes it easy and fast to build beautiful apps for mobile and beyond.
+  publisher: Google LLC
+  url: https://github.com/flutter/flutter
+  support_url: https://github.com/flutter/flutter/wiki
+  updates_url: https://github.com/flutter/flutter/releases
+```
+
