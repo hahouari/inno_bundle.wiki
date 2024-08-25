@@ -74,7 +74,7 @@ ___
 
 ### `license_file: String`
 
-A path relative to the project that points to a text license file, in `.txt` or `.rtf` (rich text) format, it will be displayed before the user selects the destination directory for the program.
+A path relative to the project that points to a license file in `.txt` or `.rtf` (rich text) format, it will be displayed before the user selects the destination directory for the program.
 
 If not provided, `inno_bundle` will look up for `LICENSE` file in your project root folder. Otherwise, no license is included in the installer.
 ___
