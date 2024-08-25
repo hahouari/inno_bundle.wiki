@@ -5,10 +5,10 @@ inno_bundle:
   id: f887d5f0-4690-1e07-8efc-d16ea7711bfb # <-- Put your app id here
   publisher: Your Name # Optional, but recommended.
   name: Demo App # Also optional, but recommended.
-  # ... more attributes
+  # ... more fields
 ```
 
-By default, it requires only a valid `id`, all other attributes are optional, keeping the configuration minimal.
+By default, it requires only a valid `id`, all other fields are optional, keeping the configuration minimal.
 
 ### `id: String` `(Required)`
 
