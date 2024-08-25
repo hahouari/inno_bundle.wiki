@@ -10,7 +10,8 @@ WinGet comes with latest versions of Windows 10 and 11, If you do not have it, c
 
 ## Option 2: From official website
 
-Download Inno Setup from [official website](https://jrsoftware.org/isdl.php). Then install it in your machine.
+Download Inno Setup from [official website](https://jrsoftware.org/isdl.php). Then install it in your machine. Choose the nearest link to you.
+<img width="900" alt="Download Link Preview" src="https://github.com/user-attachments/assets/764ea097-5e97-43e9-9571-e9fb67edba65">
 
 ## Option 3: Using Chocolatey
 
