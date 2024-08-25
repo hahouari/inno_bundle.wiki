@@ -8,7 +8,6 @@ inno_bundle:
   # ... more attributes
 ```
 
-## List of attributes
 By default, it requires only a valid `id`, all other attributes are optional, keeping the configuration minimal.
 
 #### `id: String` `(Required)`
