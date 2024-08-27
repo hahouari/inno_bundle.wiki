@@ -30,6 +30,11 @@ ___
 #### `version: String`
 
 Version number is used to track updates and manage application releases. It follows the format major.minor.patch (e.g., 1.0.0). Defaults to `version` from `pubspec.yaml`.
+
+You can also override this through CLI `build` command as follows:
+```ps
+dart run inno_bundle:id --app-version "x.y.z"
+```
 ___
 
 #### `publisher: String`
