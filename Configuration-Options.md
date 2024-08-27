@@ -71,14 +71,13 @@ All supported languages by Inno Setup are:
 english, armenian, brazilianportuguese, bulgarian, catalan, corsican, czech, danish, dutch, finnish, french, german, hebrew, hungarian, icelandic, italian, japanese, norwegian, polish, portuguese, russian, slovak, slovenian, spanish, turkish, ukrainian.
 ___
 
-#### `admin: Boolean or 'auto'`
+#### `admin: Boolean | 'auto'`
 
 Defaults to `true`.
   - `true`: **Requires** elevated privileges during installation. If granted the app will install globally on the end user machine, specifically on `C:\Program Files`, if not then the installer will abort and exit.
   - `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder, specifically on `C:\Users\%USERNAME%\AppData\Local\Programs`.
   - `auto`: Installer **asks** user to select an install mode, whether to install for all machine users or only for the logged in user, the prompt looks as follow:
-
-<img width="400px" src="https://github.com/user-attachments/assets/5b09d0db-fcbd-4d71-819b-f881c5f71d52" alt="admin-auto-example" />
+  <img width="400px" src="https://github.com/user-attachments/assets/5b09d0db-fcbd-4d71-819b-f881c5f71d52" alt="admin-auto-example" />
 
 ___
 
@@ -87,11 +86,22 @@ ___
 A path relative to the project that points to a license file in `.txt` or `.rtf` (rich text) format, it will be displayed before the user selects the destination directory for the program.
 
 If not provided, `inno_bundle` will look up for `LICENSE` file in your project root folder. Otherwise, no license is included in the installer.
+
 ___
 
 #### `sign_tool: String`
 
 Specifies the name and parameters of the Sign Tool to be used to digitally sign the installer. The name of the sign tool can be added in Inno Setup's `Tools > Configure Sign Tools...`.
+
+___
+
+#### `arch: 'x64' | 'x64_compatible'`
+
+Defaults to `x64_compatible`.
+
+Specifies the target architecture for the installer:
+- `x64_compatible`: matches x86 64bit machines, but it is able to run on other architectures as well with emulation such as the new Windows Arm Devices.
+- `x64`: **strictly** matches x86 64bit machines and does not work on x64 emulation.
 
 ## Examples
 
