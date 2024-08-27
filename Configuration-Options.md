@@ -33,7 +33,7 @@ Version number is used to track updates and manage application releases. It foll
 
 You can also override this through CLI `build` command as follows:
 ```ps
-dart run inno_bundle:id --app-version "x.y.z"
+dart run inno_bundle:build --app-version "x.y.z"
 ```
 ___
 
@@ -74,9 +74,12 @@ ___
 #### `admin: Boolean or 'auto'`
 
 Defaults to `true`.
-  - `true`: **Requires** elevated privileges during installation. If granted the app will install globally on the end user machine, if not then the installer will abort and exit.
-  - `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder.
-  - `auto`: Installer **asks** for elevated privileges during installation, if granted the app will install globally, if not app will install into user-specific folder.
+  - `true`: **Requires** elevated privileges during installation. If granted the app will install globally on the end user machine, specifically on `C:\Program Files`, if not then the installer will abort and exit.
+  - `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder, specifically on `C:\Users\%USERNAME%\AppData\Local\Programs`.
+  - `auto`: Installer **asks** user to select an install mode, whether to install for all machine users or only for the logged in user, the prompt looks as follow:
+
+<img width="400px" src="https://github.com/user-attachments/assets/5b09d0db-fcbd-4d71-819b-f881c5f71d52" alt="admin-auto-example" />
+
 ___
 
 #### `license_file: String`
