@@ -91,7 +91,7 @@ ___
 
 #### `sign_tool: String | SignTool`
 
-Digital Signing is an advanced topic so it has a [dedicated Wiki page](https://github.com/hahouari/inno_bundle/wiki/Digital-Signing-Documentation), with in-depth explanation and examples examples.
+Digital Signing is an advanced topic so it has a [dedicated Wiki page](https://github.com/hahouari/inno_bundle/wiki/Digital-Signing-Documentation), with in-depth explanation and examples.
 
 ___
 
