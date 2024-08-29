@@ -1,4 +1,4 @@
-## Digital Signing Documentation
+## Sign Tool Configuration
 
 #### `sign_tool: String | SignTool`
 
