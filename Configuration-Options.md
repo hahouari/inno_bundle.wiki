@@ -89,9 +89,9 @@ If not provided, `inno_bundle` will look up for `LICENSE` file in your project r
 
 ___
 
-#### `sign_tool: String`
+#### `sign_tool: String | SignTool`
 
-Specifies the name and parameters of the Sign Tool to be used to digitally sign the installer. The name of the sign tool can be added in Inno Setup's `Tools > Configure Sign Tools...`.
+Digital Signing is an advanced topic so it has a [dedicated Wiki page](https://github.com/hahouari/inno_bundle/wiki/Digital-Signing-Documentation), with in-depth explanation and examples examples.
 
 ___
 
