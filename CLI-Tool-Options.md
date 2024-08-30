@@ -16,7 +16,13 @@ dart run inno_bundle:id --help
 
 ## Examples
 
-This is in `Debug` mode and will skip building the app if it exists:
+This build is `release` mode:
+
+```ps
+dart run inno_bundle:build --release
+```
+
+This is `Debug` mode and will skip building the app if it exists:
 
 ```ps
 dart run inno_bundle:build --no-app
@@ -31,8 +37,3 @@ dart run inno_bundle:build --no-installer --release
 
 `.iss` script is generated inside same folder as the installer, mostly `build\windows\x64\installer\Release`.
 
-This build is `release` mode:
-
-```ps
-dart run inno_bundle:build --release
-```
