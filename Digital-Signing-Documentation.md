@@ -4,14 +4,14 @@
 
 Allows you to digitally sign your installer and uninstaller. It can be defined either as a simple string referencing a predefined signing tool or as a `SignTool` object for more detailed configuration.
 
-```ts
-type SignTool = {
-  name: String;
-  command: String;
-  params: String;
-  retryCount: int;
-  retryDelay: int;
-};
+```yaml
+# SignTool type
+sign_tool:
+  name: String
+  command: String
+  params: String
+  retryCount: int
+  retryDelay: int
 ```
 
 ### SignTool Type Details:
@@ -24,11 +24,11 @@ type SignTool = {
 
 ### CLI Overrides
 
-You can override Sign Tool attributes via the CLI `build` command:
+You can override Sign Tool attributes via the CLI `build` command with these parameters:
 
-- `--sign-tool-name`: Override `name`.
-- `--sign-tool-command`: Override `command`.
-- `--sign-tool-params`: Override `params`.
+- `--sign-tool-name`
+- `--sign-tool-command`
+- `--sign-tool-params`
 
 ### Special Sequences in Sign Tool Parameters and Commands:
 
@@ -124,7 +124,7 @@ Self-signed certificates can be used not only for testing but also for internal 
 
 ### Steps:
 
-1. Follow [this guide](https://archi-lab.net/creating-a-self-signed-code-signing-certificate/) to create a test certificate (self-signed).
+1. Follow [this guide](https://archi-lab.net/creating-a-self-signed-code-signing-certificate/) to create a self-signed certificate if you do not already have one.
 2. Place the generated `<certificate>.pfx` file in an easy-to-access folder, such as `C:\certs\`. Create the folder if it doesn't exist.
 3. Add `signtool.exe` to the `PATH` in your User environment variables. `signtool.exe` can usually be found in `C:\Program Files (x86)\Windows Kits\`, often in a directory like `C:\Program Files (x86)\Windows Kits\10\App Certification Kit\signtool.exe`.
 4. Set the `sign_tool` attribute within your `pubspec.yaml`:
