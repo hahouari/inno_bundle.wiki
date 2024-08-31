@@ -129,14 +129,17 @@ Self-signed certificates can be used not only for testing but also for internal 
 3. Add `signtool.exe` to the `PATH` in your User environment variables. `signtool.exe` can usually be found in `C:\Program Files (x86)\Windows Kits\`, often in a directory like `C:\Program Files (x86)\Windows Kits\10\App Certification Kit\signtool.exe`.
 4. Set the `sign_tool` attribute within your `pubspec.yaml`:
 
-   ```yaml
-   inno_bundle:
-     sign_tool:
-       command: $p
-   ```
+```yaml
+inno_bundle:
+  sign_tool:
+    command: $p
+```
 
-5. Run the build command with the `--sign-tool-params` parameter:
+5. Take this command and update its values to fit your needs:
 
-   ```sh
-   dart run inno_bundle:build --sign-tool-params "signtool.exe sign /fd sha256 /f $qC:/certs/innoBundleExampleSPC.pfx$q /p $qpass1234$q /t http://timestamp.digicert.com /v $f"
-   ```
+```sh
+dart run inno_bundle:build --sign-tool-params "signtool.exe sign /fd sha256 /f $qC:/certs/innoBundleExampleSPC.pfx$q /p $qpass1234$q /t http://timestamp.digicert.com /v $f"
+```
+
+- Update the value `$qC:/certs/innoBundleExampleSPC.pfx$q` with the path of your `.pfx` file, keep `$q...$q` as it serves as quotes in Inno Setup.
+- Update the value `$qpass1234$q` with your certificate password.
