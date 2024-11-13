@@ -53,9 +53,9 @@ These special sequences help customize the signing process, ensuring flexibility
 
 |                   | Signed ✅                      | Not Signed ❌         |
 | ----------------- | ------------------------------ | --------------------- |
-| Header Background | Cyan Blue                      | Yellow                |
+| Header Background | Cyan Blue 🟦                     | Yellow 🟨               |
 | Header Text       | Trustworthy ✅                 | Non Trustworthy ❌    |
-| Title name        | \<installer-filename>.exe      | \<App Name> Setup     |
+| Title name        | \<App Name> Setup      | \<installer-filename>.exe     |
 | Title Icon        | Yes ✅                         | No ❌                 |
 | Publisher         | Verified Publisher: \<Name> ✅ | Publisher: Unknown ❌ |
 
