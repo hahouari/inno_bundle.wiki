@@ -68,7 +68,7 @@ Specify all display languages that the installer should support. Defaults to all
 
 All supported languages by Inno Setup are:
 
-english, armenian, brazilianportuguese, bulgarian, catalan, corsican, czech, danish, dutch, finnish, french, german, hebrew, hungarian, icelandic, italian, japanese, norwegian, polish, portuguese, russian, slovak, slovenian, spanish, turkish, ukrainian.
+arabic, armenian, brazilianportuguese, bulgarian, catalan, corsican, czech, danish, dutch, english, finnish, french, german, hebrew, hungarian, icelandic, italian, japanese, norwegian, polish, portuguese, russian, slovak, slovenian, spanish, swedish, tamil, turkish, ukrainian.
 ___
 
 #### `admin: Boolean | 'auto'`
