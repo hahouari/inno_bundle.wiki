@@ -14,53 +14,63 @@ By default, it requires only a valid `id`, all other fields are optional, keepin
 
 #### `id: String` `(Required)`
 
-A valid GUID that serves as an AppId. You **MUST NOT** change `id` after your app has been deployed to users. Doing so would cause the user's machine to treat an app update as an entirely different application, potentially resulting in two separate versions being installed. 
-___
+A valid GUID that serves as an AppId. You **MUST NOT** change `id` after your app has been deployed to users. Doing so would cause the user's machine to treat an app update as an entirely different application, potentially resulting in two separate versions being installed.
+
+---
 
 #### `name: String`
 
 The display name of your application. If not specified, it defaults to the camel-cased `name` from `pubspec.yaml`. It can also contain spaces (e.g., Enterprise Finance Suite).
-___
+
+---
 
 #### `description: String`
 
 An overview of your application, used by installer to provide users with information about the purpose and features of your app. Defaults to `description` from `pubspec.yaml`.
-___
+
+---
 
 #### `version: String`
 
 Version number is used to track updates and manage application releases. It follows the format major.minor.patch (e.g., 1.0.0). Defaults to `version` from `pubspec.yaml`.
 
 You can also override this through CLI `build` command as follows:
+
 ```ps
 dart run inno_bundle:build --app-version "x.y.z"
 ```
-___
+
+---
 
 #### `publisher: String`
 
 The name of the publisher or organization responsible for the application. Defaults to `maintainer` from `pubspec.yaml`. Otherwise, an empty string.
-___
+
+---
 
 #### `url: String`
 
 A URL associated with your application, typically pointing to the application's website or homepage. Defaults to `homepage` from `pubspec.yaml`. Otherwise, an empty string.
-___
+
+---
 
 #### `support_url: String`
 
 The URL where users can find support or help for the application. Defaults to `url`.
-___
+
+---
 
 #### `updates_url: String`
 
 The URL where users can check for updates or download the latest version of the application. Defaults to `url`.
-___
+
+---
 
 #### `installer_icon: String`
 
 A path relative to the project that points to an `.ico` file, the icon size should at least be `256x256` or higher. Defaults to [installer icon](https://raw.githubusercontent.com/hahouari/inno_bundle/dev/example/demo_app/assets/images/installer.ico) provided with the demo.
-___
+
+---
 
 #### `languages: String`
 
@@ -69,17 +79,19 @@ Specify all display languages that the installer should support. Defaults to all
 All supported languages by Inno Setup are:
 
 arabic, armenian, brazilianportuguese, bulgarian, catalan, corsican, czech, danish, dutch, english, finnish, french, german, hebrew, hungarian, icelandic, italian, japanese, norwegian, polish, portuguese, russian, slovak, slovenian, spanish, swedish, tamil, turkish, ukrainian.
-___
+
+---
 
 #### `admin: Boolean | 'auto'`
 
 Defaults to `true`.
-  - `true`: **Requires** elevated privileges during installation. If granted the app will install globally on the end user machine, specifically on `C:\Program Files`, if not then the installer will abort and exit.
-  - `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder, specifically on `C:\Users\%USERNAME%\AppData\Local\Programs`.
-  - `auto`: Installer **asks** user to select an install mode, whether to install for all machine users or only for the logged in user, the prompt looks as follow:
+
+- `true`: **Requires** elevated privileges during installation. If granted the app will install globally on the end user machine, specifically on `C:\Program Files`, if not then the installer will abort and exit.
+- `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder, specifically on `C:\Users\%USERNAME%\AppData\Local\Programs`.
+- `auto`: Installer **asks** user to select an install mode, whether to install for all machine users or only for the logged in user, the prompt looks as follow:
   <img width="400px" src="https://github.com/user-attachments/assets/5b09d0db-fcbd-4d71-819b-f881c5f71d52" alt="admin-auto-example" />
 
-___
+---
 
 #### `license_file: String`
 
@@ -87,21 +99,54 @@ A path relative to the project that points to a license file in `.txt` or `.rtf`
 
 If not provided, `inno_bundle` will look up for `LICENSE` file in your project root folder. Otherwise, no license is included in the installer.
 
-___
+---
 
 #### `sign_tool: String | SignTool`
 
 Digital Signing is an advanced topic so it has a [dedicated Wiki page](https://github.com/hahouari/inno_bundle/wiki/Digital-Signing-Documentation), with in-depth explanation and examples.
 
-___
+---
 
 #### `arch: 'x64' | 'x64_compatible'`
 
 Defaults to `x64_compatible`.
 
 Specifies the target architecture for the installer:
+
 - `x64_compatible`: matches x86 64bit machines, but it is able to run on other architectures as well with emulation such as the new Windows Arm Devices.
 - `x64`: **strictly** matches x86 64bit machines and does not work on x64 emulation.
+
+---
+
+#### `vc_redist: Boolean | "download"`
+
+This option controls how the Visual C++ Redistributable DLLs are handled during installation. It accepts one of the following values:
+
+- `true` (default): The installer will bundle the `msvcp140.dll`, `vcruntime140.dll`, and `vcruntime140_1.dll` files with the application, _if_ they are present on the machine building the installer.
+- `false`: The DLL files will _not_ be included in the installer package.
+- `"download"`: The installer will include a checkbox on the final page, checked by default. If the user leaves the checkbox checked and clicks "Finish," the installer will close and automatically open the user's web browser to the official Visual C++ Redistributable download page.
+
+---
+
+#### `dlls: List[String | DllEntry]`
+
+A list of DLLs to be included in the installer. The list can be empty. Each entry in the list can be either a string (representing a path to a DLL file) or a dictionary (representing a more detailed DLL entry).
+
+- **String**: A string representing the path to a DLL file.
+
+- **DllEntry**: A dictionary with the following attributes:
+
+  - `path` **(required)**: The path to the DLL file.
+    - If the path is absolute, the `source` option is ignored.
+  - `name` (optional): The name the DLL should have after being copied to the installer. If not specified, the original filename is used.
+  - `required` (optional): A boolean indicating whether the DLL is required. Defaults to `true`.
+    - If `true` and the DLL is not found, an error will be raised.
+    - If `false` and the DLL is not found, it will be skipped.
+  - `source` (optional): Specifies the base path for relative paths. Can be either:
+    - `"project"` (default): Relative paths are resolved relative to the root project path.
+    - `"system32"`: Relative paths are resolved relative to the system32 directory.
+
+---
 
 ## Examples
 
@@ -128,3 +173,22 @@ inno_bundle:
   updates_url: https://github.com/flutter/flutter/releases
 ```
 
+```yaml
+inno_bundle:
+  # ... other fields
+  # Dll entries
+  dlls:
+    # <System32>/msvcp140.dll, skip if file not found.
+    - path: msvcp140.dll
+      source: system32
+      required: false
+    # <project>/assets/dlls/some_dll.dll, renamed to SomeDll.dll.
+    # if it doesn't exist, exit with an error.
+    - path: assets/dlls/some_dll.dll
+      name: SomeDll.dll
+      required: true
+      source: project
+    # different file but similar to the one above it.
+    - path: assets/dlls/another_dll.dll
+      name: AnotherDll.dll
+```
