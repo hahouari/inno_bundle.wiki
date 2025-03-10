@@ -89,6 +89,7 @@ Defaults to `true`.
 - `true`: **Requires** elevated privileges during installation. If granted the app will install globally on the end user machine, specifically on `C:\Program Files`, if not then the installer will abort and exit.
 - `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder, specifically on `C:\Users\%USERNAME%\AppData\Local\Programs`.
 - `auto`: Installer **asks** user to select an install mode, whether to install for all machine users or only for the logged in user, the prompt looks as follow:
+
   <img width="400px" src="https://github.com/user-attachments/assets/5b09d0db-fcbd-4d71-819b-f881c5f71d52" alt="admin-auto-example" />
 
 ---
@@ -125,6 +126,8 @@ This option controls how the Visual C++ Redistributable DLLs are handled during 
 - `true` (default): The installer will bundle the `msvcp140.dll`, `vcruntime140.dll`, and `vcruntime140_1.dll` files with the application, _if_ they are present on the machine building the installer.
 - `false`: The DLL files will _not_ be included in the installer package.
 - `"download"`: The installer will include a checkbox on the final page, checked by default. If the user leaves the checkbox checked and clicks "Finish," the installer will close and automatically open the user's web browser to the official Visual C++ Redistributable download page.
+
+  <img width="500px" src="https://github.com/user-attachments/assets/e5bf302f-db24-4601-975a-1ead2e5f0c82" alt="download-vc-redist-example" />
 
 ---
 
