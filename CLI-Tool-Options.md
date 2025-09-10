@@ -16,13 +16,17 @@ dart run inno_bundle:id --help
 
 ## Examples
 
-This build is `release` mode:
+This build is `Release` mode:
 
 ```ps
-dart run inno_bundle:build --release
+dart run inno_bundle:build # version 0.10.0 or above
+
+# or
+
+dart run inno_bundle:build --release # versions before 0.10.0
 ```
 
-This is `Debug` mode and will skip building the app if it exists:
+This is `Release` mode and will skip building the app if it exists:
 
 ```ps
 dart run inno_bundle:build --no-app
