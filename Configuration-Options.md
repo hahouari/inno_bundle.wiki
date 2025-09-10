@@ -127,7 +127,7 @@ This option controls how the Visual C++ Redistributable DLLs are handled during 
 - `false`: The DLL files will _not_ be included in the installer package.
 - `"download"`: The installer will include a checkbox on the final page, checked by default. If the user leaves the checkbox checked and clicks "Finish," the installer will close and automatically open the user's web browser to the official Visual C++ Redistributable download page.
 
-  <img width="500px" src="https://github.com/user-attachments/assets/4070ac39-25b7-42b0-a5b2-56b03f44936c" alt="download-vc-redist-example" />
+  <img width="500px" src="https://github.com/user-attachments/assets/c7cf7e39-c01f-4135-83c6-00c83e4f0342" alt="download-vc-redist-example" />
 
 ---
 
