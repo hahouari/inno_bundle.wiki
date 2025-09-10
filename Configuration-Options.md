@@ -90,7 +90,7 @@ Defaults to `true`.
 - `false`: **Does not require** elevated privileges during installation. App will install into user-specific folder, specifically on `C:\Users\%USERNAME%\AppData\Local\Programs`.
 - `auto`: Installer **asks** user to select an install mode, whether to install for all machine users or only for the logged in user, the prompt looks as follow:
 
-  <img width="400px" src="https://github.com/user-attachments/assets/5b09d0db-fcbd-4d71-819b-f881c5f71d52" alt="admin-auto-example" />
+  <img width="400px" src="https://github.com/user-attachments/assets/36700b9a-7bbb-4b8c-b7d7-fe0bd7dd12bc" alt="admin-auto-example" />
 
 ---
 
