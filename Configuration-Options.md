@@ -131,20 +131,21 @@ This option controls how the Visual C++ Redistributable DLLs are handled during 
 
 ---
 
-#### `dlls: List[String | DllEntry]`
+#### `files: List[String | FileEntry]`
 
-A list of DLLs to be included in the installer. The list can be empty. Each entry in the list can be either a string (representing a path to a DLL file) or a dictionary (representing a more detailed DLL entry).
+A list of files to be included in the installer. The list can be empty. Each entry in the list can be either a string (representing a path to a file) or a dictionary (representing a more detailed file entry).
 
-- **String**: A string representing the path to a DLL file.
+- **String**: A string representing the path to a file.
 
-- **DllEntry**: A dictionary with the following attributes:
+- **FileEntry**: A dictionary with the following attributes:
 
-  - `path` **(required)**: The path to the DLL file.
+  - `path` **(required)**: The path to the file.
     - If the path is absolute, the `source` option is ignored.
-  - `name` (optional): The name the DLL should have after being copied to the installer. If not specified, the original filename is used.
-  - `required` (optional): A boolean indicating whether the DLL is required. Defaults to `true`.
-    - If `true` and the DLL is not found, an error will be raised.
-    - If `false` and the DLL is not found, it will be skipped.
+  - `destination` (optional): The destination folder for the file. If not specified, the file will be copied to the root of the build folder.
+  - `name` (optional): The name the file should have after being copied to the installer. If not specified, the original filename is used.
+  - `required` (optional): A boolean indicating whether the file is required. Defaults to `true`.
+    - If `true` and the file is not found, an error will be raised.
+    - If `false` and the file is not found, it will be skipped.
   - `source` (optional): Specifies the base path for relative paths. Can be either:
     - `"project"` (default): Relative paths are resolved relative to the root project path.
     - `"system32"`: Relative paths are resolved relative to the system32 directory.
@@ -179,8 +180,8 @@ inno_bundle:
 ```yaml
 inno_bundle:
   # ... other fields
-  # Dll entries
-  dlls:
+  # file entries
+  files:
     # <System32>/msvcp140.dll, skip if file not found.
     - path: msvcp140.dll
       source: system32
