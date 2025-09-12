@@ -131,6 +131,12 @@ This option controls how the Visual C++ Redistributable DLLs are handled during 
 
 ---
 
+#### `dlls: List[String | DllEntry]`
+
+**`Deprecated`** Use `files` instead, it's a drop-in replacement for `dlls`, but it adds support for more file types.
+
+---
+
 #### `files: List[String | FileEntry]`
 
 A list of files to be included in the installer. The list can be empty. Each entry in the list can be either a string (representing a path to a file) or a dictionary (representing a more detailed file entry).
