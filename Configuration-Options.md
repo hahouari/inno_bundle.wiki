@@ -34,10 +34,10 @@ An overview of your application, used by installer to provide users with informa
 
 Version number is used to track updates and manage application releases. It follows the format major.minor.patch (e.g., 1.0.0). Defaults to `version` from `pubspec.yaml`.
 
-You can also override this through CLI `build` command as follows:
+You can also override this through CLI as follows:
 
 ```ps
-dart run inno_bundle:build --app-version "x.y.z"
+dart run inno_bundle --app-version "x.y.z"
 ```
 
 ---

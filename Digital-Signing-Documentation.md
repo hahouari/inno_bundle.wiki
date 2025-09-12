@@ -115,7 +115,7 @@ inno_bundle:
 Then, update your build command and add the `--sign-tool-params` parameter:
 
 ```sh
-dart run inno_bundle:build --sign-tool-params "signtool.exe sign /fd sha256 /f $qC:/certs/innoBundleExampleSPC.pfx$q /p $qpass1234$q /t http://timestamp.digicert.com /v $f"
+dart run inno_bundle --sign-tool-params "signtool.exe sign /fd sha256 /f $qC:/certs/innoBundleExampleSPC.pfx$q /p $qpass1234$q /t http://timestamp.digicert.com /v $f"
 ```
 
 ## Self-Signed Certificates
@@ -138,7 +138,7 @@ inno_bundle:
 5. Take this command and update its values to fit your needs:
 
 ```sh
-dart run inno_bundle:build --sign-tool-params "signtool.exe sign /fd sha256 /f $qC:/certs/innoBundleExampleSPC.pfx$q /p $qpass1234$q /t http://timestamp.digicert.com /v $f"
+dart run inno_bundle --sign-tool-params "signtool.exe sign /fd sha256 /f $qC:/certs/innoBundleExampleSPC.pfx$q /p $qpass1234$q /t http://timestamp.digicert.com /v $f"
 ```
 
 - Update the value `$qC:/certs/innoBundleExampleSPC.pfx$q` with the path of your `.pfx` file, keep `$q...$q` as it serves as quotes in Inno Setup.
