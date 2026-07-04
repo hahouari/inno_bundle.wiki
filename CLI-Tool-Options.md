@@ -4,13 +4,13 @@ You can get full list of CLI options with brief description for each option
 
 This is for `build` (default) command:
 
-```ps
+```powershell
 dart run inno_bundle --help
 ```
 
 This is for `id` command
 
-```ps
+```powershell
 dart run inno_bundle:id --help
 ```
 
@@ -18,7 +18,7 @@ dart run inno_bundle:id --help
 
 This build is `Release` mode:
 
-```ps
+```powershell
 dart run inno_bundle # version 0.10.0 or above
 
 # or
@@ -28,14 +28,14 @@ dart run inno_bundle --release # versions before 0.10.0
 
 This is `Release` mode and will skip building the app if it exists:
 
-```ps
+```powershell
 dart run inno_bundle --no-app
 ```
 
 This will build app in `Release` mode and skip building the installer, useful if you want to generate
 `.iss` script only:
 
-```ps
+```powershell
 dart run inno_bundle --no-installer --release
 ```
 
