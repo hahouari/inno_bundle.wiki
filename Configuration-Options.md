@@ -10,11 +10,15 @@ inno_bundle:
 
 ## All Configuration Options
 
-By default, it requires only a valid `id`, all other fields are optional, keeping the configuration minimal.
+By default, `inno_bundle` requires only a valid `id`, all other fields are optional, keeping the configuration minimal.
 
 #### `id: String` `(Required)`
 
-A valid GUID that serves as an AppId. You **MUST NOT** change `id` after your app has been deployed to users. Doing so would cause the user's machine to treat an app update as an entirely different application, potentially resulting in two separate versions being installed.
+A valid GUID that serves as an AppId.
+
+> You **MUST NOT** change `id` after your app has been deployed to users, doing so will cause the user's machine to treat an app update as an entirely different application, which might cause unexpected errors and confusion to users when two separate versions are installed.
+
+If you do not have one, you can generate it with `dart run inno_bundle:id`. If not specified, a new one will be created with the first build command.
 
 ---
 
@@ -72,13 +76,11 @@ A path relative to the project that points to an `.ico` file, the icon size shou
 
 ---
 
-#### `languages: String`
+#### `languages: List[String]`
 
 Specify all display languages that the installer should support. Defaults to all available languages.
 
-All supported languages by Inno Setup are:
-
-arabic, armenian, brazilianportuguese, bulgarian, catalan, corsican, czech, danish, dutch, english, finnish, french, german, hebrew, hungarian, icelandic, italian, japanese, norwegian, polish, portuguese, russian, slovak, slovenian, spanish, swedish, tamil, turkish, ukrainian.
+To get all available languages with your installation run: `dart run inno_bundle --list-languages`
 
 ---
 
@@ -166,9 +168,9 @@ inno_bundle:
   publisher: Jane Doe
   installer_icon: assets/images/installer.ico
   languages:
-    - english
-    - french
-    - german
+    - English
+    - French
+    - German
   admin: false
 ```
 
